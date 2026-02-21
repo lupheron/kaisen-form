@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Application | Kaisen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #c9a84c;
+            --accent-light: #f7f0df;
+            --bg: #f7f4ef;
+            --card: #ffffff;
+            --border: #e2ddd5;
+            --border-strong: #c8c2b8;
+            --text: #1a1a2e;
+            --muted: #7a7469;
+            --success: #2d7a4f;
+            --error: #c0392b;
+            --radius: 14px;
+            --shadow: 0 1px 3px rgba(26, 26, 46, .04), 0 8px 24px rgba(26, 26, 46, .07), 0 32px 64px rgba(26, 26, 46, .08);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1rem 4rem;
+            background-image:
+                radial-gradient(ellipse at 15% 60%, rgba(201, 168, 76, .1) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(26, 26, 46, .05) 0%, transparent 50%);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeUp .5s ease both;
+        }
+
+        .brand-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .brand-tag {
+            font-size: .75rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .brand-line {
+            width: 48px;
+            height: 2px;
+            background: var(--accent);
+            margin: .5rem auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            animation: fadeUp .6s .1s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .prog-track {
+            flex: 1;
+            height: 3px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .prog-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 99px;
+            width: 0%;
+            transition: width .5s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .prog-label {
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: slideIn .4s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-eyebrow {
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: .4rem;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: .4rem;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: .92rem;
+            line-height: 1.65;
+            margin-bottom: 2rem;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 1.75rem 0;
+        }
+
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: .65rem;
+            margin-bottom: 2rem;
+        }
+
+        .cov-card {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+            cursor: pointer;
+            transition: all .22s ease;
+        }
+
+        .cov-card:hover {
+            border-color: var(--accent);
+            background: #fffdf7;
+            transform: translateY(-2px);
+        }
+
+        .cov-card.active {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .cov-card.active .cov-label {
+            color: #fff;
+        }
+
+        .cov-card.active .chk {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .cov-card.active .chk::after {
+            opacity: 1;
+        }
+
+        .cov-card input {
+            display: none;
+        }
+
+        .cov-card label {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            padding: 1rem 1.125rem;
+            cursor: pointer;
+        }
+
+        .chk {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-strong);
+            border-radius: 5px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            transition: all .18s;
+        }
+
+        .chk::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translate(-1px, -1px);
+            opacity: 0;
+            transition: opacity .18s;
+        }
+
+        .cov-label {
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: color .18s;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group>label {
+            display: block;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: .45rem;
+        }
+
+        .req::after {
+            content: " *";
+            color: var(--error);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="date"] {
+            width: 100%;
+            padding: .8rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            color: var(--text);
+            outline: none;
+            transition: all .2s;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(26, 26, 46, .07);
+        }
+
+        .form-group input::placeholder {
+            color: #c0bab2;
+        }
+
+        .upload-card {
+            border: 2px dashed var(--border-strong);
+            border-radius: var(--radius);
+            background: var(--bg);
+            padding: 1.75rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .6rem;
+            cursor: pointer;
+            transition: all .28s cubic-bezier(.4, 0, .2, 1);
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .upload-card input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .upload-card:hover {
+            border-color: var(--accent);
+            background: #fffdf7;
+            transform: translateY(-3px);
+        }
+
+        .upload-card:active {
+            transform: scale(.98);
+        }
+
+        .upload-card.done {
+            border-style: solid;
+            border-color: var(--success);
+            background: #f0fdf6;
+            cursor: default;
+        }
+
+        .upload-card.done:hover {
+            transform: none;
+        }
+
+        .upload-card.done input[type="file"] {
+            pointer-events: none;
+        }
+
+        .uc-icon {
+            width: 52px;
+            height: 52px;
+            background: #fff;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+            transition: all .25s;
+        }
+
+        .upload-card:hover .uc-icon {
+            background: var(--accent);
+        }
+
+        .upload-card:hover .uc-icon svg {
+            stroke: #fff;
+        }
+
+        .upload-card.done .uc-icon {
+            background: var(--success);
+        }
+
+        .upload-card.done .uc-icon svg {
+            stroke: #fff;
+        }
+
+        .uc-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--muted);
+            stroke-width: 1.5;
+            transition: stroke .25s;
+        }
+
+        .uc-title {
+            font-weight: 600;
+            font-size: .9rem;
+            color: var(--text);
+        }
+
+        .uc-sub {
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .file-pill {
+            display: none;
+            align-items: center;
+            gap: .65rem;
+            background: #fff;
+            border: 1px solid #d1fae5;
+            border-radius: 9px;
+            padding: .55rem .875rem;
+            width: 100%;
+            max-width: 300px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-card.done .file-pill {
+            display: flex;
+        }
+
+        .file-pill-name {
+            font-size: .82rem;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+
+        .pill-remove {
+            width: 22px;
+            height: 22px;
+            background: #fee2e2;
+            color: var(--error);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .2s;
+            z-index: 5;
+        }
+
+        .pill-remove:hover {
+            background: #fecaca;
+        }
+
+        .drivers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .driver-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            animation: fadeUp .35s ease both;
+        }
+
+        .driver-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .875rem 1.25rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .driver-number {
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .driver-name-preview {
+            font-size: .88rem;
+            color: var(--muted);
+        }
+
+        .btn-del {
+            width: 28px;
+            height: 28px;
+            background: #fee2e2;
+            color: var(--error);
+            border-radius: 7px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .btn-del:hover {
+            background: #fecaca;
+        }
+
+        .driver-card-body {
+            padding: 1.25rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: .875rem;
+            border: 2px dashed var(--border-strong);
+            border-radius: var(--radius);
+            background: transparent;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            transition: all .22s;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-add:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .btn-add svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: .75rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: .9rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .25s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26, 26, 46, .22);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #2d2d4e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(26, 26, 46, .3);
+        }
+
+        .btn-primary:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: #fff;
+            padding: .875rem 1.5rem;
+            border-radius: 12px;
+            font-size: .875rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+            transition: transform .4s cubic-bezier(.16, 1, .3, 1);
+            z-index: 999;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.t-ok {
+            background: var(--success);
+        }
+
+        .toast.t-err {
+            background: var(--error);
+        }
+
+        @media(max-width:540px) {
+            .container {
+                padding: 2rem 1.25rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="brand">
+        <div class="brand-name">Kaisen</div>
+        <div class="brand-line"></div>
+        <div class="brand-tag">Insurance with Integrity</div>
+    </div>
+
+    <div class="container">
+        <div class="progress-wrap">
+            <div class="prog-track">
+                <div class="prog-fill" id="prog-fill"></div>
+            </div>
+            <span class="prog-label" id="prog-label">Step 1 of 3</span>
+        </div>
+
+        <section class="step active" id="step-1">
+            <div class="step-eyebrow">Step 1 of 3</div>
+            <h1>Coverage Selection</h1>
+            <p class="subtitle">Select all insurance types you'd like included in your quote.</p>
+            <div class="coverage-grid" id="coverage-grid"></div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="toStep2()">Continue →</button>
+            </div>
+        </section>
+
+        <section class="step" id="step-2">
+            <div class="step-eyebrow">Step 2 of 3</div>
+            <h1>Business Information</h1>
+            <p class="subtitle">Provide your company details and upload the owner's ID.</p>
+
+            <div class="form-group">
+                <label class="req">Company Name</label>
+                <input type="text" id="f-company" placeholder="e.g. Acme Freight LLC">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="req">MC #</label>
+                    <input type="text" id="f-mc" placeholder="e.g. 123456">
+                </div>
+                <div class="form-group">
+                    <label class="req">DOT #</label>
+                    <input type="text" id="f-dot" placeholder="e.g. 789012">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="req">EIN / SSN</label>
+                <input type="text" id="f-ein" placeholder="XX-XXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="req">Email Address</label>
+                <input type="email" id="f-email" placeholder="example@company.com">
+            </div>
+            <div class="form-group">
+                <label class="req">Company Phone</label>
+                <input type="tel" id="f-phone" placeholder="(000) 000-0000">
+            </div>
+
+            <hr class="divider">
+
+            <div class="form-group">
+                <label class="req">Company Owner ID (DL or CDL)</label>
+                <div class="upload-card" id="owner-card">
+                    <input type="file" id="owner-input" accept="image/*,.pdf">
+                    <div class="uc-icon">
+                        <svg id="owner-icon-up" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <svg id="owner-icon-ck" style="display:none" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <span class="uc-title" id="owner-title">Click to upload document</span>
+                    <span class="uc-sub">JPG, PNG or PDF · max 10MB</span>
+                    <div class="file-pill">
+                        <span class="file-pill-name" id="owner-pill-name">—</span>
+                        <div class="pill-remove" id="owner-remove">×</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="toStep(1)">← Back</button>
+                <button class="btn btn-primary" onclick="toStep3()">Continue →</button>
+            </div>
+        </section>
+
+        <section class="step" id="step-3">
+            <div class="step-eyebrow">Step 3 of 3</div>
+            <h1>Drivers List</h1>
+            <p class="subtitle">Add each driver's information and upload their CDL document.</p>
+
+            <div class="drivers-list" id="drivers-list"></div>
+
+            <button class="btn-add" onclick="addDriver()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                Add Another Driver
+            </button>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="toStep(2)">← Back</button>
+                <button class="btn btn-primary" id="submit-btn" onclick="submitApplication()">Submit
+                    Application</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const UPLOADCARE_KEY = 'f46bb6be4256061c50fd';
+        const WEB3FORMS_KEY = 'd6214cd9-6a0d-458c-9cf9-c2698c3399c2';
+
+        const insuranceTypes = [
+            { id: 'generalLiability', label: 'General Liability' },
+            { id: 'autoLiability', label: 'Auto Liability' },
+            { id: 'motorTruckCargo', label: 'Motor Truck Cargo' },
+            { id: 'trailerInterchange', label: 'Trailer Interchange' },
+            { id: 'physicalDamage', label: 'Physical Damage' },
+            { id: 'nonTruckingLiability', label: 'Non-Trucking Liability' },
+        ];
+
+        let currentStep = 1;
+        let selectedCovs = [];
+        let ownerFile = null;
+        let drivers = {};
+        let driverSeq = 0;
+
+        function setProgress(n) {
+            document.getElementById('prog-fill').style.width = `${Math.round(n / 3 * 100)}%`;
+            document.getElementById('prog-label').textContent = `Step ${n} of 3`;
+        }
+
+        function toStep(n) {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            currentStep = n;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            setProgress(n);
+            window.scrollTo(0, 0);
+        }
+
+        (function buildCovGrid() {
+            const grid = document.getElementById('coverage-grid');
+            insuranceTypes.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'cov-card';
+                card.innerHTML = `
+            <input type="checkbox" id="${t.id}" value="${t.id}">
+            <label for="${t.id}"><div class="chk"></div><span class="cov-label">${t.label}</span></label>`;
+                card.querySelector('input').addEventListener('change', e =>
+                    card.classList.toggle('active', e.target.checked));
+                grid.appendChild(card);
+            });
+        })();
+
+        function toStep2() {
+            const checked = [...document.querySelectorAll('#coverage-grid input:checked')];
+            if (!checked.length) { showToast('Select at least one coverage type.', 'err'); return; }
+            selectedCovs = checked.map(cb => insuranceTypes.find(t => t.id === cb.value)?.label || cb.value);
+            toStep(2);
+        }
+
+        (function setupOwnerUpload() {
+            const card = document.getElementById('owner-card');
+            const input = document.getElementById('owner-input');
+            const title = document.getElementById('owner-title');
+            const pillNm = document.getElementById('owner-pill-name');
+            const removeB = document.getElementById('owner-remove');
+            const iconUp = document.getElementById('owner-icon-up');
+            const iconCk = document.getElementById('owner-icon-ck');
+
+            input.addEventListener('change', () => {
+                const file = input.files[0];
+                if (!file) return;
+                if (file.size > 10 * 1024 * 1024) { showToast('File too large. Max 10MB.', 'err'); input.value = ''; return; }
+                ownerFile = file;
+                card.classList.add('done');
+                iconUp.style.display = 'none'; iconCk.style.display = 'block';
+                title.textContent = 'Document Uploaded';
+                pillNm.textContent = file.name;
+            });
+
+            removeB.addEventListener('click', e => {
+                e.stopPropagation();
+                ownerFile = null; input.value = '';
+                card.classList.remove('done');
+                iconUp.style.display = 'block'; iconCk.style.display = 'none';
+                title.textContent = 'Click to upload document';
+            });
+        })();
+
+        function toStep3() {
+            const ids = ['f-company', 'f-mc', 'f-dot', 'f-ein', 'f-email', 'f-phone'];
+            const empty = ids.some(id => !document.getElementById(id).value.trim());
+            if (empty) { showToast('Please fill in all required fields.', 'err'); return; }
+            if (!ownerFile) { showToast('Please upload the owner ID document.', 'err'); return; }
+
+            if (Object.keys(drivers).length === 0) addDriver();
+            toStep(3);
+        }
+
+        function addDriver() {
+            driverSeq++;
+            const uid = driverSeq;
+            drivers[uid] = { name: '', dlNum: '', dob: '', issueDate: '', file: null };
+
+            const visNum = Object.keys(drivers).length;
+            const list = document.getElementById('drivers-list');
+            const card = document.createElement('div');
+            card.className = 'driver-card';
+            card.id = `dc-${uid}`;
+
+            card.innerHTML = `
+        <div class="driver-card-head">
+            <div>
+                <div class="driver-number">Driver ${visNum}</div>
+                <div class="driver-name-preview" id="dnp-${uid}">Enter driver name below</div>
+            </div>
+            ${visNum > 1 ? `<button class="btn-del" onclick="removeDriver(${uid})">×</button>` : ''}
+        </div>
+        <div class="driver-card-body">
+            <div class="form-row">
+                <div class="form-group" style="flex:2">
+                    <label class="req">Driver's Full Name</label>
+                    <input type="text" id="dn-${uid}" placeholder="John Doe">
+                </div>
+                <div class="form-group" style="flex:1.4">
+                    <label class="req">DL #</label>
+                    <input type="text" id="dl-${uid}" placeholder="A1234567">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="req">Date of Birth</label>
+                    <input type="date" id="dob-${uid}">
+                </div>
+                <div class="form-group">
+                    <label class="req">Issue Date</label>
+                    <input type="date" id="iss-${uid}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="req">CDL Document</label>
+                <div class="upload-card" id="duc-${uid}">
+                    <input type="file" id="dfi-${uid}" accept="image/*,.pdf">
+                    <div class="uc-icon">
+                        <svg id="diu-${uid}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        <svg id="dic-${uid}" style="display:none" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span class="uc-title" id="dut-${uid}">Click to upload CDL</span>
+                    <span class="uc-sub">JPG, PNG or PDF · max 10MB</span>
+                    <div class="file-pill" id="dpill-${uid}">
+                        <span class="file-pill-name" id="dpn-${uid}">—</span>
+                        <div class="pill-remove" id="dpr-${uid}">×</div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+
+            list.appendChild(card);
+            bindDriverEvents(uid);
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function bindDriverEvents(uid) {
+            document.getElementById(`dn-${uid}`).addEventListener('input', function () {
+                drivers[uid].name = this.value;
+                document.getElementById(`dnp-${uid}`).textContent = this.value || 'Enter driver name below';
+            });
+            document.getElementById(`dl-${uid}`).addEventListener('input', function () { drivers[uid].dlNum = this.value; });
+            document.getElementById(`dob-${uid}`).addEventListener('input', function () { drivers[uid].dob = this.value; });
+            document.getElementById(`iss-${uid}`).addEventListener('input', function () { drivers[uid].issueDate = this.value; });
+
+            const duc = document.getElementById(`duc-${uid}`);
+            const dfi = document.getElementById(`dfi-${uid}`);
+            const dut = document.getElementById(`dut-${uid}`);
+            const iconU = document.getElementById(`diu-${uid}`);
+            const iconC = document.getElementById(`dic-${uid}`);
+            const dpn = document.getElementById(`dpn-${uid}`);
+            const dpr = document.getElementById(`dpr-${uid}`);
+
+            dfi.addEventListener('change', () => {
+                const file = dfi.files[0];
+                if (!file) return;
+                if (file.size > 10 * 1024 * 1024) { showToast('File too large. Max 10MB.', 'err'); dfi.value = ''; return; }
+                drivers[uid].file = file;
+                duc.classList.add('done');
+                iconU.style.display = 'none'; iconC.style.display = 'block';
+                dut.textContent = 'CDL Uploaded';
+                dpn.textContent = file.name;
+            });
+
+            dpr.addEventListener('click', e => {
+                e.stopPropagation();
+                drivers[uid].file = null; dfi.value = '';
+                duc.classList.remove('done');
+                iconU.style.display = 'block'; iconC.style.display = 'none';
+                dut.textContent = 'Click to upload CDL';
+            });
+        }
+
+        function removeDriver(uid) {
+            const el = document.getElementById(`dc-${uid}`);
+            if (el) el.remove();
+            delete drivers[uid];
+            const cards = document.querySelectorAll('.driver-card');
+            cards.forEach((c, i) => {
+                const numEl = c.querySelector('.driver-number');
+                if (numEl) numEl.textContent = `Driver ${i + 1}`;
+            });
+        }
+
+        async function uploadToUploadcare(file) {
+            const fd = new FormData();
+            fd.append('UPLOADCARE_PUB_KEY', UPLOADCARE_KEY);
+            fd.append('UPLOADCARE_STORE', '1');
+            fd.append('file', file);
+            const res = await fetch('https://upload.uploadcare.com/base/', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (!data.file) throw new Error('Uploadcare upload failed: ' + JSON.stringify(data));
+            return `https://x1qmrb7igx.ucarecd.net/${data.file}/`;
+        }
+
+        async function submitApplication() {
+            const activeDrivers = Object.entries(drivers)
+                .filter(([, d]) => d)
+                .map(([uid, d]) => ({ uid: Number(uid), ...d }));
+
+            if (!activeDrivers.length) { showToast('Add at least one driver.', 'err'); return; }
+
+            // Validate every driver
+            for (const [i, d] of activeDrivers.entries()) {
+                if (!d.name || !d.dlNum || !d.dob || !d.issueDate) {
+                    showToast(`Fill in all fields for Driver ${i + 1}.`, 'err'); return;
+                }
+                if (!d.file) {
+                    showToast(`Upload CDL for Driver ${i + 1}.`, 'err'); return;
+                }
+            }
+
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+
+            try {
+                const ownerUrl = await uploadToUploadcare(ownerFile);
+
+                const cdlUrls = {};
+                for (let i = 0; i < activeDrivers.length; i++) {
+                    const d = activeDrivers[i];
+                    btn.textContent = `Uploading CDL ${i + 1} / ${activeDrivers.length}…`;
+                    showToast(`Uploading CDL ${i + 1} of ${activeDrivers.length}…`);
+                    cdlUrls[d.uid] = await uploadToUploadcare(d.file);
+                }
+
+                btn.textContent = 'Sending…';
+                showToast('Sending application…');
+
+                const company = document.getElementById('f-company').value.trim();
+                const mc = document.getElementById('f-mc').value.trim();
+                const dot = document.getElementById('f-dot').value.trim();
+                const ein = document.getElementById('f-ein').value.trim();
+                const email = document.getElementById('f-email').value.trim();
+                const phone = document.getElementById('f-phone').value.trim();
+
+                let driversBlock = '';
+                activeDrivers.forEach((d, i) => {
+                    driversBlock += `Driver ${i + 1}: ${d.name}\n  DL #: ${d.dlNum}\n  DOB: ${d.dob}\n  Issue Date: ${d.issueDate}\n  CDL: ${cdlUrls[d.uid]}\n\n`;
+                });
+
+                const message = [
+                    'NEW INSURANCE APPLICATION',
+                    '══════════════════════════════',
+                    '',
+                    'COMPANY',
+                    `Company:  ${company}`,
+                    `MC #:     ${mc}`,
+                    `DOT #:    ${dot}`,
+                    `EIN/SSN:  ${ein}`,
+                    `Email:    ${email}`,
+                    `Phone:    ${phone}`,
+                    '',
+                    'COVERAGES',
+                    selectedCovs.join(', '),
+                    '',
+                    'OWNER ID',
+                    ownerUrl,
+                    '',
+                    `DRIVERS (${activeDrivers.length})`,
+                    '──────────────────────────────',
+                    driversBlock,
+                ].join('\n');
+
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: `New Insurance Application — ${company}`,
+                        from_name: 'Kaisen Insurance Form',
+                        email,
+                        message,
+                    }),
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Web3Forms error');
+
+                showToast('✓ Application submitted!', 'ok');
+                setTimeout(() => location.reload(), 2500);
+
+            } catch (err) {
+                if (UPLOADCARE_KEY === 'YOUR_UPLOADCARE_PUBLIC_KEY') {
+                    showToast('Add your Uploadcare key to go live.', 'err');
+                } else {
+                    showToast('Submission failed. Please retry.', 'err');
+                }
+                btn.disabled = false;
+                btn.textContent = 'Submit Application';
+            }
+        }
+
+        let _toastTimer;
+        function showToast(msg, type = '') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast show' + (type === 'ok' ? ' t-ok' : type === 'err' ? ' t-err' : '');
+            clearTimeout(_toastTimer);
+            _toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        setProgress(1);
+    </script>
+</body>
+
+</html>
